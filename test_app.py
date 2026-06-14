@@ -159,6 +159,17 @@ def test_update_task_sem_campos_validos(client):
     assert response.status_code == 400
 
 
+def test_update_task_body_json_invalido(client):
+    c, _ = client
+    response = c.put(
+        "/tasks/1",
+        data="null",
+        content_type="application/json",
+    )
+    assert response.status_code == 400
+    assert response.get_json()["error"] == "Body JSON inválido."
+
+
 # ── Testes: DELETE /tasks/<id> ────────────────────────────────────────────────
 
 def test_delete_task_sucesso(client):
